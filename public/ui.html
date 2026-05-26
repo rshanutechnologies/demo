@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>3D Kids Quiz Adventure</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Livvic:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #d6e4ec;
+      --white: #ffffff;
+      --teal: #2f4f4f;
+      --pink: #ffe7e7;
+      --pinkHover: #ffdada;
+      --green: #c4ffd0;
+      --red: #ffdede;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Fredoka", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* =========================
+       BACKGROUND ANIMATION
+    ========================= */
+
+    .bg-animation {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .35);
+      box-shadow: 0 0 30px rgba(255, 255, 255, .4);
+      bottom: -150px;
+      animation: floatUp linear infinite;
+    }
+
+    .bubble:nth-child(1) {
+      width: 130px;
+      height: 130px;
+      left: 10%;
+      animation-duration: 16s;
+    }
+
+    .bubble:nth-child(2) {
+      width: 70px;
+      height: 70px;
+      left: 80%;
+      animation-duration: 11s;
+      animation-delay: 2s;
+    }
+
+    .bubble:nth-child(3) {
+      width: 160px;
+      height: 160px;
+      left: 45%;
+      animation-duration: 20s;
+      animation-delay: 5s;
+    }
+
+    .bubble:nth-child(4) {
+      width: 60px;
+      height: 60px;
+      left: 25%;
+      animation-duration: 12s;
+    }
+
+    .bubble:nth-child(5) {
+      width: 100px;
+      height: 100px;
+      left: 65%;
+      animation-duration: 17s;
+      animation-delay: 3s;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(.7) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: .7;
+      }
+
+      to {
+        transform: translateY(-130vh) scale(1.3) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .25);
+      animation: rotateCircle linear infinite;
+    }
+
+    .circle1 {
+      width: 400px;
+      height: 400px;
+      top: -120px;
+      left: -100px;
+      animation-duration: 18s;
+    }
+
+    .circle2 {
+      width: 300px;
+      height: 300px;
+      bottom: -80px;
+      right: -80px;
+      animation-duration: 14s;
+    }
+
+    @keyframes rotateCircle {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* =========================
+       HOME SCREEN
+    ========================= */
+
+    .home-screen {
+      width: 95%;
+      max-width: 1100px;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 4rem;
+      color: var(--teal);
+      margin-bottom: 10px;
+      animation: titleBounce 1s infinite alternate;
+    }
+
+    @keyframes titleBounce {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #64748b;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .level-card {
+      background: #fff;
+      border-radius: 30px;
+      padding: 30px;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 0 #b1c2cd;
+      cursor: pointer;
+      transition: .3s;
+      animation: cardEntry .6s both;
+    }
+
+    .level-card:nth-child(1) {
+      animation-delay: .1s;
+    }
+
+    .level-card:nth-child(2) {
+      animation-delay: .3s;
+    }
+
+    .level-card:nth-child(3) {
+      animation-delay: .5s;
+    }
+
+    @keyframes cardEntry {
+      from {
+        opacity: 0;
+        transform: translateY(80px) rotateX(40deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+      }
+    }
+
+    .level-card:hover {
+      transform: translateY(-12px) rotateY(10deg);
+    }
+
+    .level-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      animation: iconFloat 2s infinite alternate;
+    }
+
+    @keyframes iconFloat {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .level-card h3 {
+      font-size: 1.8rem;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .level-card p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+
+    /* =========================
+       QUIZ SCREEN
+    ========================= */
+
+    .quiz-screen {
+      width: 95%;
+      max-width: 850px;
+      z-index: 20;
+      display: none;
+    }
+
+    .question-card {
+      animation: flipIn .6s;
+    }
+
+    @keyframes flipIn {
+      from {
+        opacity: 0;
+        transform: rotateY(90deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotateY(0);
+      }
+    }
+
+    .question {
+      font-size: 2.3rem;
+      color: var(--teal);
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+      animation: textReveal .7s;
+    }
+
+    @keyframes textReveal {
+      from {
+        opacity: 0;
+        letter-spacing: 8px;
+      }
+
+      to {
+        opacity: 1;
+        letter-spacing: 0;
+      }
+    }
+
+    .question-image {
+      width: 220px;
+      height: 160px;
+      margin: auto;
+      background: #fff;
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 5rem;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      animation: imageFloat 2s infinite alternate;
+    }
+
+    @keyframes imageFloat {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* =========================
+       OPTIONS
+    ========================= */
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .option {
+      background: var(--pink);
+      border-radius: 22px;
+      border: 3px solid #fff;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: .25s;
+      animation: foldOpen .5s both;
+    }
+
+    .option:hover {
+      background: var(--pinkHover);
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    @keyframes foldOpen {
+      from {
+        opacity: 0;
+        transform: rotateX(40deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotateX(0);
+      }
+    }
+
+    .emoji {
+      width: 80px;
+      text-align: center;
+      font-size: 3rem;
+    }
+
+    .label {
+      font-size: 1.4rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .correct {
+      background: var(--green) !important;
+      border-color: #42d366 !important;
+      animation: correctPop .5s;
+    }
+
+    .wrong {
+      background: var(--red) !important;
+      border-color: #ff9090 !important;
+      animation: shake .4s;
+    }
+
+    @keyframes correctPop {
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-8px);
+      }
+
+      75% {
+        transform: translateX(8px);
+      }
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 35px;
+    }
+
+    .btn {
+      border: none;
+      padding: 15px 30px;
+      border-radius: 18px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+    }
+
+    .prev {
+      background: linear-gradient(135deg, #86cfe5, #66b6d2);
+      box-shadow: 0 6px 0 #3e9dbb;
+    }
+
+    .next {
+      background: linear-gradient(135deg, #ffc37a, #f7a24f);
+      box-shadow: 0 6px 0 #e08634;
+    }
+
+    /* =========================
+       POPUP
+    ========================= */
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .4);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .popup-card {
+      width: 330px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 30px;
+      text-align: center;
+      animation: popupShow .5s;
+    }
+
+    @keyframes popupShow {
+      from {
+        opacity: 0;
+        transform: scale(.3) rotate(-10deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .popup-emoji {
+      font-size: 5rem;
+      margin-bottom: 10px;
+      animation: emojiBounce .8s infinite alternate;
+    }
+
+    @keyframes emojiBounce {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .popup h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* =========================
+       COMPLETE
+    ========================= */
+
+    .complete {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      z-index: 200;
+    }
+
+    .complete-box {
+      width: 450px;
+      max-width: 95%;
+      background: linear-gradient(135deg, #fff7d6, #e6fff5);
+      padding: 40px;
+      border-radius: 35px;
+      text-align: center;
+      animation: completeShow .7s;
+    }
+
+    @keyframes completeShow {
+      from {
+        opacity: 0;
+        transform: scale(.3) rotateY(90deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .complete h1 {
+      font-size: 2.5rem;
+      color: #2f9e44;
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+
+    .stars span {
+      display: inline-block;
+      animation: wobble .8s infinite alternate;
+    }
+
+    @keyframes wobble {
+      from {
+        transform: rotate(-5deg);
+      }
+
+      to {
+        transform: rotate(5deg) scale(1.1);
+      }
+    }
+
+    .score {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #475569;
+    }
+
+    .complete-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .playAgain {
+      background: #4caf50;
+      box-shadow: 0 6px 0 #2e7d32;
+    }
+
+    .homeBtn {
+      background: #3b82f6;
+      box-shadow: 0 6px 0 #1d4ed8;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:768px) {
+
+      body {
+        overflow-y: auto;
+        padding: 20px 0;
+      }
+
+      .title {
+        font-size: 2.5rem;
+      }
+
+      .question {
+        font-size: 1.6rem;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .option {
+        padding: 14px;
+      }
+
+      .emoji {
+        width: 60px;
+        font-size: 2.2rem;
+      }
+
+      .label {
+        font-size: 1.1rem;
+      }
+
+      .question-image {
+        width: 170px;
+        height: 130px;
+      }
+
+      .btn {
+        padding: 12px 18px;
+        font-size: 1rem;
+      }
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-animation">
+
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div class="home-screen" id="homeScreen">
+
+    <h1 class="title">🎓 Fun Quiz Time!</h1>
+
+    <p class="subtitle">
+      Unlock fun adventures and earn shiny stars ⭐
+    </p>
+
+    <div class="level-grid">
+
+      <div class="level-card" onclick="startQuiz(0)">
+        <div class="level-icon">🏠</div>
+        <h3>Level 1</h3>
+        <p>Families & Home</p>
+      </div>
+
+      <div class="level-card" onclick="startQuiz(1)">
+        <div class="level-icon">🦁</div>
+        <h3>Level 2</h3>
+        <p>Animals & Nature</p>
+      </div>
+
+      <div class="level-card" onclick="startQuiz(2)">
+        <div class="level-icon">🔺</div>
+        <h3>Level 3</h3>
+        <p>Shapes & Numbers</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="quiz-screen" id="quizScreen">
+
+    <div class="question-card">
+
+      <div class="question" id="questionText"></div>
+
+      <div class="question-image" id="questionImage"></div>
+
+      <div class="options" id="optionsContainer"></div>
+
+    </div>
+
+    <div class="nav">
+
+      <button class="btn prev" onclick="prevQuestion()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span id="prevText">Home</span>
+      </button>
+
+      <button class="btn next" onclick="nextQuestion()">
+        Next
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+
+    <div class="popup-card">
+
+      <div class="popup-emoji" id="popupEmoji"></div>
+
+      <h2 id="popupTitle"></h2>
+
+      <p id="popupText"></p>
+
+    </div>
+
+  </div>
+
+  <!-- COMPLETE -->
+  <div class="complete" id="completeScreen">
+
+    <div class="complete-box">
+
+      <h1>🎉 Level Complete!</h1>
+
+      <div class="stars">
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+      </div>
+
+      <div class="score" id="scoreText"></div>
+
+      <div class="complete-buttons">
+
+        <button class="btn playAgain" onclick="restartQuiz()">
+          Play Again
+        </button>
+
+        <button class="btn homeBtn" onclick="goHome()">
+          Home Board
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // ============================================
+    // LEVELS
+    // ============================================
+
+    const allLevels = [
+
+      // LEVEL 1
+      [
+        {
+          question: "There are ______ types of families.",
+          image: "👨‍👩‍👧",
+          options: [
+            "4️⃣|Four",
+            "2️⃣|Two",
+            "3️⃣|Three",
+            "5️⃣|Five"
+          ],
+          correct: 2
+        },
+
+        {
+          question: "A house protects us from ______.",
+          image: "🏡",
+          options: [
+            "🌧️|Rain",
+            "🔥|Fire",
+            "🚗|Car",
+            "🍎|Apple"
+          ],
+          correct: 0
+        },
+
+        {
+          question: "Which room do we sleep in?",
+          image: "🛏️",
+          options: [
+            "🍳|Kitchen",
+            "🛏️|Bedroom",
+            "🚿|Bathroom",
+            "🚗|Garage"
+          ],
+          correct: 1
+        }
+      ],
+
+      // LEVEL 2
+      [
+        {
+          question: "Which animal is King of Jungle?",
+          image: "🦁",
+          options: [
+            "🐶|Dog",
+            "🐱|Cat",
+            "🦁|Lion",
+            "🐼|Panda"
+          ],
+          correct: 2
+        },
+
+        {
+          question: "Which animal gives us milk?",
+          image: "🐄",
+          options: [
+            "🐘|Elephant",
+            "🐄|Cow",
+            "🦁|Lion",
+            "🐒|Monkey"
+          ],
+          correct: 1
+        },
+
+        {
+          question: "Which bird can fly?",
+          image: "🐦",
+          options: [
+            "🐟|Fish",
+            "🐦|Bird",
+            "🐍|Snake",
+            "🐢|Turtle"
+          ],
+          correct: 1
+        }
+      ],
+
+      // LEVEL 3
+      [
+        {
+          question: "How many sides does triangle have?",
+          image: "🔺",
+          options: [
+            "2️⃣|Two",
+            "3️⃣|Three",
+            "4️⃣|Four",
+            "5️⃣|Five"
+          ],
+          correct: 1
+        },
+
+        {
+          question: "What is 2 + 3 ?",
+          image: "➕",
+          options: [
+            "4️⃣|Four",
+            "5️⃣|Five",
+            "6️⃣|Six",
+            "7️⃣|Seven"
+          ],
+          correct: 1
+        },
+
+        {
+          question: "Which shape is round?",
+          image: "⚪",
+          options: [
+            "🔺|Triangle",
+            "⬜|Square",
+            "⚪|Circle",
+            "⭐|Star"
+          ],
+          correct: 2
+        }
+      ]
+
+    ];
+
+    // ============================================
+    // VARIABLES
+    // ============================================
+
+    let questions = [];
+    let currentLevel = 0;
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    let selectedAnswers = [];
+    let unlockedQuestion = 0;
+
+    // ============================================
+    // START QUIZ
+    // ============================================
+
+    function startQuiz(levelIndex) {
+
+      currentLevel = levelIndex;
+
+      questions = allLevels[levelIndex];
+
+      currentQuestion = 0;
+
+      score = 0;
+
+      selectedAnswers = Array(questions.length).fill(null);
+
+      unlockedQuestion = 0;
+
+      document.getElementById("homeScreen").style.display = "none";
+
+      document.getElementById("quizScreen").style.display = "block";
+
+      loadQuestion();
+
+    }
+
+    // ============================================
+    // LOAD QUESTION
+    // ============================================
+
+    function loadQuestion() {
+
+      answered = selectedAnswers[currentQuestion] !== null;
+
+      const q = questions[currentQuestion];
+
+      document.getElementById("questionText").innerHTML = q.question;
+
+      document.getElementById("questionImage").innerHTML = q.image;
+
+      const container = document.getElementById("optionsContainer");
+
+      container.innerHTML = "";
+
+      // HOME / PREV
+      if (currentQuestion === 0) {
+
+        document.getElementById("prevText").innerHTML = "Home";
+
+      } else {
+
+        document.getElementById("prevText").innerHTML = "Prev";
+
+      }
+
+      q.options.forEach((option, index) => {
+
+        const [emoji, text] = option.split("|");
+
+        const div = document.createElement("div");
+
+        div.className = "option";
+
+        div.style.animationDelay = `${index * 100}ms`;
+
+        div.innerHTML = `
+          <div class="emoji">${emoji}</div>
+          <div class="label">${text}</div>
+        `;
+
+        // HOLD ANSWER
+        if (selectedAnswers[currentQuestion] !== null) {
+
+          if (index === q.correct) {
+
+            div.classList.add("correct");
+
+          } else {
+
+            div.style.opacity = ".5";
+
+          }
+
+        } else {
+
+          div.onclick = () => selectOption(index, div);
+
+        }
+
+        container.appendChild(div);
+
+      });
+
+    }
+
+    // ============================================
+    // SELECT OPTION
+    // ============================================
+
+    function selectOption(index, element) {
+
+      if (answered) return;
+
+      const q = questions[currentQuestion];
+
+      if (index === q.correct) {
+
+        answered = true;
+
+        score++;
+
+        selectedAnswers[currentQuestion] = index;
+
+        element.classList.add("correct");
+
+        confetti({
+          particleCount: 150,
+          spread: 120
+        });
+
+        showPopup(true);
+
+        // unlock next
+        if (currentQuestion === unlockedQuestion) {
+
+          unlockedQuestion++;
+
+        }
+
+      } else {
+
+        element.classList.add("wrong");
+
+        showPopup(false);
+
+      }
+
+    }
+
+    // ============================================
+    // POPUP
+    // ============================================
+
+    function showPopup(correct) {
+
+      const popup = document.getElementById("popup");
+
+      popup.style.display = "flex";
+
+      if (correct) {
+
+        document.getElementById("popupEmoji").innerHTML = "🎉";
+
+        document.getElementById("popupTitle").innerHTML = "Great Job!";
+
+        document.getElementById("popupText").innerHTML = "Correct Answer 🌟";
+
+      } else {
+
+        document.getElementById("popupEmoji").innerHTML = "🥲";
+
+        document.getElementById("popupTitle").innerHTML = "Oops!";
+
+        document.getElementById("popupText").innerHTML = "Try Again";
+
+      }
+
+      setTimeout(() => {
+
+        popup.style.display = "none";
+
+      }, 1200);
+
+    }
+
+    // ============================================
+    // NEXT
+    // ============================================
+
+    function nextQuestion() {
+
+      if (currentQuestion >= unlockedQuestion) return;
+
+      currentQuestion++;
+
+      if (currentQuestion >= questions.length) {
+
+        finishQuiz();
+
+      } else {
+
+        loadQuestion();
+
+      }
+
+    }
+
+    // ============================================
+    // PREV
+    // ============================================
+
+    function prevQuestion() {
+
+      if (currentQuestion === 0) {
+
+        goHome();
+
+      } else {
+
+        currentQuestion--;
+
+        loadQuestion();
+
+      }
+
+    }
+
+    // ============================================
+    // FINISH
+    // ============================================
+
+    function finishQuiz() {
+
+      document.getElementById("quizScreen").style.display = "none";
+
+      document.getElementById("completeScreen").style.display = "flex";
+
+      document.getElementById("scoreText").innerHTML =
+        `Your Score: ${score}/${questions.length}`;
+
+      confetti({
+        particleCount: 300,
+        spread: 180
+      });
+
+    }
+
+    // ============================================
+    // RESTART
+    // ============================================
+
+    function restartQuiz() {
+
+      currentQuestion = 0;
+
+      score = 0;
+
+      selectedAnswers = Array(questions.length).fill(null);
+
+      unlockedQuestion = 0;
+
+      document.getElementById("completeScreen").style.display = "none";
+
+      document.getElementById("quizScreen").style.display = "block";
+
+      loadQuestion();
+
+    }
+
+    // ============================================
+    // HOME
+    // ============================================
+
+    function goHome() {
+
+      currentQuestion = 0;
+
+      score = 0;
+
+      document.getElementById("quizScreen").style.display = "none";
+
+      document.getElementById("completeScreen").style.display = "none";
+
+      document.getElementById("homeScreen").style.display = "block";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
